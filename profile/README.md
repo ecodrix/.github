@@ -259,7 +259,7 @@ const leads = await erix.crm.leads.list({ status: "new", limit: 20 });
 <table>
   <tr>
     <td width="80" valign="top">
-      <img src="https://github.com/dhanesh-ecodrix.png" width="64" height="64" style="border-radius:50%" alt="Dhanesh" />
+      <img src="https://avatars.githubusercontent.com/u/75924227?v=4&size=64" width="64" height="64" style="border-radius:50%" alt="Dhanesh" />
     </td>
     <td valign="top">
       <strong>Dhanesh</strong><br/>
@@ -275,7 +275,7 @@ const leads = await erix.crm.leads.list({ status: "new", limit: 20 });
 
 <div align="center">
 
-<a href="https://ecodrix.com/contact">
+<a href="https://portfolio.ecodrix.com/">
   <img src="https://img.shields.io/badge/💼_SMB_Owner%3F-Get_ERIX_Access-2563EB?style=for-the-badge" />
 </a>
 &nbsp;
@@ -283,7 +283,7 @@ const leads = await erix.crm.leads.list({ status: "new", limit: 20 });
   <img src="https://img.shields.io/badge/🧩_Developer%3F-Explore_Packages-000000?style=for-the-badge" />
 </a>
 &nbsp;
-<a href="mailto:hello@ecodrix.com">
+<a href="mailto:contact@ecodrix.com">
   <img src="https://img.shields.io/badge/🤝_Partner%3F-Reach_Out-7C3AED?style=for-the-badge" />
 </a>
 
