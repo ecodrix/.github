@@ -4,38 +4,40 @@
 
 # ECODrIx
 
-**Business software for Indian SMBs, built around WhatsApp.**
+**CRM, messaging and automation — one platform, one SDK.**
 
-<sub>Cosmic Eagle Driven Integration Xchange · Tirupati, Andhra Pradesh</sub>
+<sub>Cosmic Eagle Driven Integration Xchange</sub>
 
 <br/><br/>
 
-[ecodrix.com](https://ecodrix.com) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/company/ecodrix) &nbsp;·&nbsp; [X](https://x.com/ecodrix) &nbsp;·&nbsp; [npm](https://www.npmjs.com/org/ecodrix) &nbsp;·&nbsp; [contact@ecodrix.com](mailto:contact@ecodrix.com)
+[ecodrix.com](https://ecodrix.com) &nbsp;·&nbsp; [Get ERIX](https://portfolio.ecodrix.com/) &nbsp;·&nbsp; [npm](https://www.npmjs.com/org/ecodrix) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/company/ecodrix) &nbsp;·&nbsp; [X](https://x.com/ecodrix)
 
 </div>
 
 ---
 
-A clinic in Tirupati doesn't run on email. Patients message on WhatsApp. Staff follow up on WhatsApp. Half the leads live in someone's phone. Most CRMs are built for a different way of working.
+## ERIX
 
-We build for this one. In **ERIX**, the WhatsApp conversation *is* the record — leads, follow-ups, payments and automations hang off the chat, not a form nobody fills.
+The core product. A CRM where every lead, deal and payment sits next to the conversation it came from.
 
-We're bootstrapped. Client work — websites, SEO, ads, WhatsApp setups — pays for the product. No investors. No middleware we can't replace.
+- **Shared WhatsApp inbox** — the whole team works one number, every chat tied to a lead
+- **Leads & pipelines** — stages, owners, follow-ups, notes
+- **Payments** — connect your Razorpay account, collect inside the chat
+- **Appointments** — booking synced with Google Calendar and Meet
 
-## What we build
+## The ERIX platform
 
-| | |
+| Module | What it does |
 | --- | --- |
-| **ERIX** | CRM with a shared WhatsApp inbox. Leads, pipelines, follow-ups and Razorpay payments, attached to the conversation. |
-| **erix-connect** | Our Meta gateway. WhatsApp Embedded Signup, templates and broadcasts. Email through AWS SES. |
-| **erix-flow** | Visual automation builder. *"Lead went quiet for 2 days? Send the reminder."* No code. |
-| **LAIE** | Lead Acquisition Intelligence Engine. Finds and enriches leads before they reach the CRM. |
-| **ErixStore** | Queue and cache on Postgres. Written in-house so we don't need Redis. |
-| **erix-storage** | File and media storage for CRM attachments. |
+| **erix-connect** | Messaging gateway. WhatsApp Embedded Signup, template approval, broadcasts and campaigns. Email over AWS SES. |
+| **erix-flow** | Drag-and-drop automation builder. Triggers, conditions and actions across CRM, WhatsApp and email. |
+| **LAIE** | Lead Acquisition Intelligence Engine. Collects leads and enriches them in a waterfall before they land in ERIX. |
+| **ErixStore** | Queue and cache engine built on Postgres. Powers background jobs across the platform. |
+| **erix-storage** | File and media storage for chats, documents and CRM attachments. |
 
-## For developers
+All modules share one account, one database and one API.
 
-Everything in ERIX is reachable through one typed SDK.
+## Build on ERIX
 
 ```bash
 npm install @ecodrix/erix-api
@@ -62,38 +64,31 @@ const leads = await erix.crm.leads.list({ status: "new", limit: 20 });
 
 | Package | What it is | License |
 | --- | --- | --- |
-| [`@ecodrix/erix-api`](https://www.npmjs.com/package/@ecodrix/erix-api) | Core platform SDK | BSL |
-| [`@ecodrix/erix-react`](https://www.npmjs.com/package/@ecodrix/erix-react) | React components for ERIX | — |
-
-**Stack** — Next.js 15 · Express + Hono · PostgreSQL on Cloud SQL · Drizzle · GCP Mumbai · AWS SES · Meta Cloud API · Razorpay
+| [`@ecodrix/erix-api`](https://www.npmjs.com/package/@ecodrix/erix-api) | Typed SDK for every ERIX module | BSL |
+| [`@ecodrix/erix-react`](https://www.npmjs.com/package/@ecodrix/erix-react) | Drop-in React components for ERIX | — |
 
 ```mermaid
 graph LR
-  A[Next.js app] --> C["@ecodrix/erix-api"]
+  A[Your app] --> C["@ecodrix/erix-api"]
   B[erix-react] --> C
-  C --> D[Express / Hono API]
-  D --> G[(Cloud SQL · Postgres)]
-  D --> F[ErixStore]
+  C --> D[ERIX API]
+  D --> CRM[ERIX CRM]
+  D --> F[erix-flow]
+  D --> L[LAIE]
   D --> E[erix-connect]
-  E --> H[WhatsApp Cloud API]
-  E --> I[AWS SES]
+  D --> S[ErixStore]
+  E --> H[WhatsApp]
+  E --> I[Email]
 ```
 
-## How we work
+**Under the hood** — Next.js 15 · Express + Hono · PostgreSQL on Cloud SQL · Drizzle · GCP Mumbai · AWS SES · Meta Cloud API · Razorpay
 
-- **India first, not India later.** INR, GST, +91 numbers, data hosted in Mumbai.
-- **Own the hard parts.** Queue, cache, storage, automation engine — built in-house, so our pricing isn't set by someone else's invoice.
-- **Users before roadmap.** A feature ships when a paying business asks for it, not when it looks good on a slide.
-- **Small team, no shortcuts on infra.** Typed SDK, versioned schema, our own GCP.
-
-<sub>Meta Tech Provider · Razorpay Technology Partner · Google for Startups · AWS Activate · Sarvam Startup Program · MSME (Udyam) registered</sub>
-
-## Work with us
-
-- **Run a business?** [See ERIX →](https://portfolio.ecodrix.com/)
-- **Building on ERIX?** [Packages on npm →](https://www.npmjs.com/org/ecodrix)
-- **Need a site, SEO or a WhatsApp setup?** [contact@ecodrix.com](mailto:contact@ecodrix.com)
+<sub>Meta Tech Provider · Razorpay Technology Partner · Google for Startups · AWS Activate · Sarvam Startup Program</sub>
 
 ---
 
-<sub>Founded and built by [Dhanesh](https://github.com/dhanesh1232) in Tirupati, Andhra Pradesh.</sub>
+<div align="center">
+
+**[Get ERIX →](https://portfolio.ecodrix.com/)** &nbsp;&nbsp; **[Explore the SDK →](https://www.npmjs.com/org/ecodrix)** &nbsp;&nbsp; **[contact@ecodrix.com](mailto:contact@ecodrix.com)**
+
+</div>
